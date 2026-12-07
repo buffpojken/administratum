@@ -39,3 +39,9 @@ Administratum.configure do |config|
   # Set to false to hide admin user management.
   # config.manage_users = true
 end
+
+# Extend the admin user model (associations, callbacks, methods). Survives
+# code reloading in development.
+# ActiveSupport.on_load(:administratum_user) do
+#   has_one :profile, dependent: :destroy
+# end

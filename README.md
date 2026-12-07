@@ -489,6 +489,16 @@ See the generated `config/initializers/administratum.rb` for every option. The m
 - **Sign-out.** Signing out of the admin leaves the app's session alone.
 - **Password reset.** Built in. The reset form doesn't reveal whether an email exists.
 - **Current admin.** Available in views as `current_admin`.
+- **Extending the model.** `Administratum::User` runs the `:administratum_user` load hook, so you can
+  add associations, callbacks or methods from an initializer. The hook is re-applied whenever the
+  class reloads in development.
+
+  ```ruby
+  # config/initializers/administratum.rb
+  ActiveSupport.on_load(:administratum_user) do
+    has_one :profile, class_name: "::AdminProfile", dependent: :destroy
+  end
+  ```
 
 ## Development
 

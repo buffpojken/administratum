@@ -9,5 +9,7 @@ module Administratum
     def to_s
       email
     end
+
+    ActiveSupport.run_load_hooks(:administratum_user, self)
   end
 end
