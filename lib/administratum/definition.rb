@@ -235,8 +235,12 @@ module Administratum
 
     def enable_actions(only: nil, except: nil)
       list = only ? Array(only).map(&:to_sym) : BUILT_IN_ACTIONS.dup
-      list -= Array(except).map(&:to_sym)
-      # A form is useless without the action that receives it.
+      # A form and the action that receives it go together: excluding or
+      # enabling the form does the same to its counterpart.
+      excluded = Array(except).map(&:to_sym)
+      excluded |= [:create] if excluded.include?(:new)
+      excluded |= [:update] if excluded.include?(:edit)
+      list -= excluded
       list |= [:create] if list.include?(:new)
       list |= [:update] if list.include?(:edit)
       @enabled_actions = list & BUILT_IN_ACTIONS

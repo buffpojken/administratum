@@ -56,6 +56,20 @@ class DefinitionTest < ActiveSupport::TestCase
     assert_equal %i[index new create], definition.enabled_actions
   end
 
+  test "excluding a form also excludes the action that receives it" do
+    definition = Administratum::Definition.new
+    definition.enable_actions(except: :new)
+    assert_equal %i[index show edit update destroy], definition.enabled_actions
+    definition.enable_actions(except: %i[edit destroy])
+    assert_equal %i[index show new create], definition.enabled_actions
+  end
+
+  test "create and update can be enabled without their forms" do
+    definition = Administratum::Definition.new
+    definition.enable_actions(only: %i[index create update])
+    assert_equal %i[index create update], definition.enabled_actions
+  end
+
   test "aside buttons are kept apart from header buttons and copied to subclasses" do
     aside = PostAdmin.definition.asides_for(:show).first
     assert_equal %i[all_comments unpublish], aside.buttons.map(&:name)

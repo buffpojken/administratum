@@ -101,6 +101,9 @@ class PostAdmin < Administratum::Resource
 end
 ```
 
+In `actions`, `:new` covers `create` and `:edit` covers `update`, so `except: :new` removes
+both routes. To keep `create` for a form of your own, list it: `actions only: %i[index create]`.
+
 A resource class is a controller (`Administratum::Resource < ActionController::Base`
 by default). Everything you'd do in a controller works: `before_action`, `rescue_from`,
 `helper`, overriding `resource_params` or `scoped_collection`, and so on. In views, the
